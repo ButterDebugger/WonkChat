@@ -1,5 +1,5 @@
 import { getWaterfall } from "../../../sockets.ts";
-import { authMiddleware, type SessionEnv } from "../../auth/session.ts";
+import { authMiddleware, type SessionEnv } from "../../oauth/session.ts";
 import { getUserProfileByUsername } from "../../../lib/db/queries/users.ts";
 import { getRoomById } from "../../../lib/db/queries/rooms.ts";
 import * as openpgp from "openpgp";
@@ -42,6 +42,7 @@ router.openapi(
 				description: "Returns an error",
 			},
 		},
+		tags: ["Rooms"],
 	}),
 	async (ctx) => {
 		const tokenPayload = ctx.var.session;

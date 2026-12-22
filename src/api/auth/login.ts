@@ -1,15 +1,82 @@
-import { OpenAPIHono } from "@hono/zod-openapi";
-import type { SessionEnv } from "./session.ts";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
+import type { SessionEnv } from "../oauth/session";
+import { ErrorSchema } from "../../lib/validation";
+import { compareUserCredentials } from "../../lib/db/queries/users";
+import { setCookie } from "hono/cookie";
+import { authLimiterMiddleware } from "./ratelimiter";
 
-const router = new OpenAPIHono<SessionEnv>();
+export const router = new OpenAPIHono<SessionEnv>();
 
-router.get("/", (ctx) => {
-	const { callback, challenge, state } = ctx.req.query();
+router.openapi(
+	createRoute({
+		method: "post",
+		path: "/",
+		middleware: [authLimiterMiddleware] as const,
+		request: {
+			body: {
+				content: {
+					"application/json": {
+						schema: z.object({
+							username: z.string(),
+							password: z.string(),
+						}),
+					},
+				},
+			},
+		},
+		responses: {
+			200: {
+				description: "Success message",
+			},
+			400: {
+				content: {
+					"application/json": {
+						schema: ErrorSchema,
+					},
+				},
+				description: "Returns an error",
+			},
+		},
+		tags: ["Auth"],
+	}),
+	async (ctx) => {
+		const { username, password } = ctx.req.valid("json");
 
-	return ctx.redirect(
-		`/oauth/login?callback=${encodeURIComponent(callback)}&challenge=${encodeURIComponent(challenge)}&state=${encodeURIComponent(state)}`,
-		302,
-	);
-});
+		if (typeof username !== "string" || typeof password !== "string")
+			return ctx.json(
+				{
+					success: false as const,
+					message: "Invalid body",
+					code: 101,
+				},
+				400,
+			);
 
-export default router;
+		// Create a user account
+		const correct = await compareUserCredentials(username, password);
+
+		if (!correct)
+			// NOTE: This could also mean there was an internal error
+			return ctx.json(
+				{
+					success: false,
+					message: "Invalid credentials",
+					code: 501,
+				},
+				400,
+			);
+
+		//
+
+		// TODO: generate token
+
+		// setCookie(ctx, "cookie_name", "cookie_value");
+
+		return ctx.json(
+			{
+				success: true,
+			},
+			200,
+		);
+	},
+);

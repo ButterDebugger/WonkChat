@@ -33,9 +33,10 @@
 
 ## User error codes
 
-| Code | Message             |
-| :--: | ------------------- |
-| 401  | User does not exist |
+| Code | Message                    |
+| :--: | -------------------------- |
+| 401  | User does not exist        |
+| 402  | Username is already in use |
 
 ## Authorization error codes
 

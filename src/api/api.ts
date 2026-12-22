@@ -2,10 +2,11 @@ import { router as roomRoute } from "./channels/room.ts";
 import { router as usersRoute } from "./users/user.ts";
 import { namespace } from "../lib/config.ts";
 import { router as authRoute } from "./auth/auth.ts";
+import { router as oauthRoute } from "./oauth/oauth.ts";
 import { route as streamRoute } from "../sockets.ts";
 import { router as mediaRoute } from "./media/media.ts";
 import { router as meRoute } from "./me/me.ts";
-import { authMiddleware, type SessionEnv } from "./auth/session.ts";
+import { authMiddleware, type SessionEnv } from "./oauth/session.ts";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { WsSessionHeadersSchema } from "../lib/validation.ts";
 import type { Handler } from "hono/types";
@@ -58,12 +59,16 @@ router.openapi(
 				description: "Success message",
 			},
 		},
+		tags: ["Stream"],
 	},
 	upgradeWebSocket(streamRoute) as unknown as Handler<SessionEnv>,
 );
 
 // Auth routes
 router.route("/auth", authRoute);
+
+// OAuth routes
+router.route("/oauth", oauthRoute);
 
 // Room routes
 router.route("/room", roomRoute);

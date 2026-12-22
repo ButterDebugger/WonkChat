@@ -2,7 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import Button from "../../components/Button";
 import Centered from "../../layouts/Centered";
 
-export default function Login() {
+export default function OauthLoginClose() {
 	const [searchParams, _] = useSearchParams();
 	const redirect = searchParams.get("redirect");
 

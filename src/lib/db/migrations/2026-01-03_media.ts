@@ -1,7 +1,7 @@
 import type { Kysely } from "kysely";
 
 export async function up(db: Kysely<any>): Promise<void> {
-	// Create a new users table
+	// Create a new media table
 	await db.schema
 		.createTable("media")
 		.addColumn("id", "text", (col) => col.notNull().primaryKey())

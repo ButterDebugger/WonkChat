@@ -1,5 +1,5 @@
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { authMiddleware, type SessionEnv } from "../../auth/session.ts";
+import { authMiddleware, type SessionEnv } from "../../oauth/session.ts";
 import { addUserToRoom, getRoomByInviteCode } from "../../../lib/db/queries/rooms.ts";
 import { ErrorSchema, HttpSessionHeadersSchema } from "../../../lib/validation.ts";
 import { getWaterfall } from "../../../sockets.ts";
@@ -36,6 +36,7 @@ router.openapi(
 				description: "Returns an error",
 			},
 		},
+		tags: ["Rooms"],
 	}),
 	async (ctx) => {
 		const tokenPayload = ctx.var.session;

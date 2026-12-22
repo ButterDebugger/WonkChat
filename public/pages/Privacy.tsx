@@ -4,7 +4,7 @@ import HyperLink from "../components/HyperLink";
 
 export default function Privacy() {
 	return (
-		<Article returnHome={true}>
+		<Article headerButton={{ linkTo: "/", text: "Return Home" }}>
 			<div className="flex flex-col pl-4 pr-4 pt-12 pb-12 gap-12 items-center text-center">
 				<h1 className="text-6xl font-extrabold font-title">Privacy Policy</h1>
 				<h2 className="font-subtitle">

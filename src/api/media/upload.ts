@@ -1,5 +1,5 @@
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import { authMiddleware, type SessionEnv } from "../auth/session.ts";
+import { authMiddleware, type SessionEnv } from "../oauth/session.ts";
 import { ErrorSchema, HttpSessionHeadersSchema } from "../../lib/validation.ts";
 import { maxChunkSize, maxUploadAge } from "../../lib/config.ts";
 import crypto from "node:crypto";
@@ -47,6 +47,7 @@ router.openapi(
 				},
 			},
 		},
+		tags: ["Media"],
 	}),
 	(ctx) => {
 		return ctx.json(
@@ -118,6 +119,7 @@ router.openapi(
 				},
 			},
 		},
+		tags: ["Media"],
 	}),
 	async (ctx) => {
 		const { name, size, mimeType, hashes } = ctx.req.valid("json");
@@ -196,6 +198,7 @@ router.openapi(
 				},
 			},
 		},
+		tags: ["Media"],
 	}),
 	async (ctx) => {
 		const { id } = ctx.req.valid("param");
@@ -306,6 +309,7 @@ router.openapi(
 				},
 			},
 		},
+		tags: ["Media"],
 	}),
 	async (ctx) => {
 		const tokenPayload = ctx.var.session;

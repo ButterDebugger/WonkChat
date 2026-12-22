@@ -4,7 +4,7 @@ import Input from "../../components/Input";
 import Centered from "../../layouts/Centered";
 import { createRef, useState } from "react";
 
-export default function Login() {
+export default function OauthLogin() {
 	const [searchParams, _] = useSearchParams();
 	const [usernameWarning, setUsernameWarning] = useState("");
 	const [passwordWarning, setPasswordWarning] = useState("");

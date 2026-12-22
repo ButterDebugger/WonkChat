@@ -2,7 +2,7 @@ import bcrypt from "bcrypt";
 import { type UserProfile } from "../../../types.ts";
 import { db } from "../database.ts";
 import { Color, Snowflake } from "../../structures.ts";
-import { generateColor } from "../../../api/auth/session.ts";
+import { generateColor } from "../../../api/oauth/session.ts";
 
 export async function getUserProfileByUsername(username: string): Promise<UserProfile | null> {
 	return await db
@@ -58,6 +58,65 @@ export async function getUserProfileById(userId: string): Promise<UserProfile | 
 		});
 }
 
+export async function createNewUser(
+	username: string,
+	password: string,
+): Promise<Pick<UserProfile, "id" | "username"> | null> {
+	return await db
+		.transaction()
+		.execute(async (trx) => {
+			// Check if the username is taken
+			const existingUser = await trx
+				.selectFrom("users")
+				.select(["username"])
+				.where("username", "=", username)
+				.executeTakeFirst();
+
+			if (typeof existingUser !== "undefined") return null;
+
+			// Create the user
+			return await trx
+				.insertInto("users")
+				.values({
+					id: Snowflake.generate(),
+					username: username,
+					displayName: username,
+					pronouns: "",
+					bio: "",
+					password: await bcrypt.hash(password, 10),
+					color: generateColor(),
+					online: false,
+					rooms: "[]",
+					lastOnline: new Date().toISOString(),
+				})
+				.returning(["id", "username"])
+				.executeTakeFirstOrThrow();
+		})
+		.catch((err) => {
+			console.error("Failed to create new user", err);
+			return null;
+		});
+}
+
+export async function compareUserCredentials(username: string, password: string): Promise<boolean> {
+	const user = await db
+		.selectFrom("users")
+		.select(["password"])
+		.where("username", "=", username)
+		.executeTakeFirst()
+		.catch((err) => {
+			console.error("Failed to check if user exists", err);
+			return null;
+		});
+
+	// Cancel if the query did not return a password or the user doesn't exist
+	if (typeof user?.password !== "string") return false;
+
+	// Compare the password
+	return await bcrypt.compare(password, user.password);
+}
+
+/** @deprecated */ // TODO: remove this
 export async function createOrCompareUserProfile(
 	username: string,
 	password: string,

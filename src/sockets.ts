@@ -1,4 +1,4 @@
-import type { SessionEnv } from "./api/auth/session.ts";
+import type { SessionEnv } from "./api/oauth/session.ts";
 import {
 	getUserPublicKeyByUsername,
 	getUserProfileByUsername,

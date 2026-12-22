@@ -1,5 +1,5 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
-import { SessionEnv } from "../auth/session.ts";
+import type { SessionEnv } from "../oauth/session.ts";
 import { router as keyRoute } from "./publickey.ts";
 import { router as infoRoute } from "./info.ts";
 

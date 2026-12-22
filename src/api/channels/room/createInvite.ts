@@ -1,4 +1,4 @@
-import { authMiddleware, type SessionEnv } from "../../auth/session.ts";
+import { authMiddleware, type SessionEnv } from "../../oauth/session.ts";
 import { getUserProfileByUsername } from "../../../lib/db/queries/users.ts";
 import { getRoomById, createRoomInvite } from "../../../lib/db/queries/rooms.ts";
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
@@ -38,6 +38,7 @@ router.openapi(
 				description: "Something went wrong internally",
 			},
 		},
+		tags: ["Rooms"],
 	}),
 	async (ctx) => {
 		const tokenPayload = ctx.var.session;

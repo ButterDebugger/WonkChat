@@ -1,6 +1,8 @@
 attachments/
 certs/
 
+*.db
+
 # Logs
 logs
 *.log

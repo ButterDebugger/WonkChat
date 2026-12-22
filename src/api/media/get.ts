@@ -1,5 +1,5 @@
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import type { SessionEnv } from "../auth/session.ts";
+import type { SessionEnv } from "../oauth/session.ts";
 import { stream } from "hono/streaming";
 import { basename } from "node:path";
 import { s3 } from "bun";
@@ -22,6 +22,7 @@ router.openapi(
 				description: "The requested file",
 			},
 		},
+		tags: ["Media"],
 	}),
 	async (ctx) => {
 		const { id, filename } = ctx.req.valid("param");

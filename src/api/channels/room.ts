@@ -3,7 +3,7 @@ import message from "./room/message.ts";
 import create from "./room/create.ts";
 import leave from "./room/leave.ts";
 import join from "./room/join.ts";
-import type { SessionEnv } from "../auth/session.ts";
+import type { SessionEnv } from "../oauth/session.ts";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import createInvite from "./room/createInvite.ts";
 import useInvite from "./room/useInvite.ts";

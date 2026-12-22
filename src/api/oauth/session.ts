@@ -79,7 +79,8 @@ async function verifyToken(token: string): Promise<TokenPayload | null> {
 	let user: TokenPayload;
 	try {
 		user = (await verify(token, token_secret)) as TokenPayload;
-	} catch (_err) {
+	} catch (err) {
+		console.error("Failed to verify token", err);
 		return null;
 	}
 

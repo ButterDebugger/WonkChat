@@ -1,6 +1,6 @@
 import * as openpgp from "openpgp";
 import { setUserPublicKey } from "../../lib/db/queries/users.ts";
-import { authMiddleware, type SessionEnv } from "../auth/session.ts";
+import { authMiddleware, type SessionEnv } from "../oauth/session.ts";
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { HttpSessionHeadersSchema, ErrorSchema } from "../../lib/validation.ts";
 
@@ -58,6 +58,7 @@ router.openapi(
 				},
 			},
 		},
+		tags: ["Me"],
 	}),
 	async (ctx) => {
 		const tokenPayload = ctx.var.session;

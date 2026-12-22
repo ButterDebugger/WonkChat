@@ -4,7 +4,7 @@ import { logger } from "hono/logger";
 import chalk from "chalk";
 import { router as apiRoute, websocket } from "./api/api.ts";
 import { homeserver_url, host, isDev, maxChunkSize, port } from "./lib/config.ts";
-import { type SessionEnv } from "./api/auth/session.ts";
+import { type SessionEnv } from "./api/oauth/session.ts";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { Scalar } from "@scalar/hono-api-reference";
 import { invalidateOldUploads } from "./api/media/upload.ts";
@@ -40,6 +40,7 @@ app.get(
 	Scalar({
 		url: "/openapi.json",
 		theme: "elysiajs",
+		defaultOpenAllTags: true,
 	}),
 );
 

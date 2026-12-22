@@ -1,4 +1,4 @@
-import { authMiddleware, type SessionEnv } from "../auth/session.ts";
+import { authMiddleware, type SessionEnv } from "../oauth/session.ts";
 import { getUserProfileById } from "../../lib/db/queries/users.ts";
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { ErrorSchema, HttpSessionHeadersSchema, SnowflakeSchema } from "../../lib/validation.ts";
@@ -29,6 +29,7 @@ router.openapi(
 				description: "Returns an error",
 			},
 		},
+		tags: ["Users"],
 	}),
 	async (ctx) => {
 		const { id } = ctx.req.valid("param");

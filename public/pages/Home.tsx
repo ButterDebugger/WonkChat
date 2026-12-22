@@ -5,7 +5,7 @@ import { faBolt, faFeather, faLock } from "@fortawesome/free-solid-svg-icons";
 
 export default function Home() {
 	return (
-		<Article>
+		<Article headerButton={{ linkTo: "/login", text: "Login" }}>
 			<div className="flex flex-col pl-4 pr-4 pt-12 pb-12 gap-12 items-center">
 				<h1 className="bg-linear-to-b from-primary to-secondary bg-clip-text text-transparent text-6xl font-extrabold font-title">
 					<p className="pb-2">Wonky Conversations,</p>

@@ -7,6 +7,7 @@ import {
 	Migrator,
 	ParseJSONResultsPlugin,
 	type Generated,
+	type ColumnType,
 } from "kysely";
 import { LibsqlDialect } from "@libsql/kysely-libsql";
 import { database_auth_token, database_sync_url, database_url } from "../config.ts";
@@ -56,6 +57,8 @@ for (const it of results) {
 // Declare database table types
 export interface Database {
 	users: UserTable;
+	sessions: SessionTable;
+	accessGrants: AccessGrantTable;
 	rooms: RoomTable;
 	roomInvites: RoomInviteTable;
 	spaces: SpaceTable;
@@ -122,4 +125,33 @@ export interface MediaTable {
 	mimeType: string;
 	/** The alternative text of the media */
 	alternativeText: string | null;
+}
+
+// Declare access grant permission flags
+export enum ScopeFlags {
+	/** Read access to username, display name, pronouns, avatar, and bio */
+	IDENTITY = 1 << 0,
+	/** Read and write access to sessions */
+	MANAGE_SESSIONS = 1 << 1,
+}
+
+/** First Party Logins */
+export interface SessionTable {
+	/** Primary key */
+	id: string;
+	userId: string;
+	/** ISO timestamp */
+	createdAt: string;
+	ipAddress: string;
+	userAgent: string;
+}
+
+/** Third Party Logins */
+export interface AccessGrantTable {
+	/** Primary key */
+	id: string;
+	userId: string;
+	/** ISO timestamp */
+	createdAt: string;
+	scope: ColumnType<bigint, bigint | number, bigint | number>;
 }
